@@ -1,0 +1,400 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Wallet Connect */
+div[style*="padding: 20px"] {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 40px !important;
+  max-width: 500px;
+  text-align: center;
+}
+
+div[style*="padding: 20px"] h2 {
+  margin-bottom: 20px;
+  color: #667eea;
+}
+
+div[style*="padding: 20px"] p {
+  margin-bottom: 20px;
+  color: #666;
+}
+
+div[style*="padding: 20px"] input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+div[style*="padding: 20px"] input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+div[style*="padding: 20px"] button {
+  width: 100%;
+  padding: 12px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+div[style*="padding: 20px"] button:hover {
+  background: #5568d3;
+}
+
+/* Dashboard */
+.dashboard {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  max-width: 1200px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.dashboard-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboard-header h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.account-info {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.account-info span {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.account-info button {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.account-info button:hover {
+  background: white;
+  color: #667eea;
+}
+
+/* Balance Cards */
+.balance-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 30px;
+  background: #f8f9fa;
+}
+
+.balance-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.balance-card h3 {
+  color: #667eea;
+  margin-bottom: 10px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.balance-card .balance {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+/* Tabs */
+.tab-navigation {
+  display: flex;
+  border-bottom: 2px solid #e0e0e0;
+  padding: 0 30px;
+  background: white;
+  gap: 0;
+}
+
+.tab-navigation button {
+  flex: 1;
+  padding: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #999;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tab-navigation button:hover {
+  color: #667eea;
+}
+
+.tab-navigation button.active {
+  color: #667eea;
+  border-bottom-color: #667eea;
+}
+
+/* Tab Content */
+.tab-content {
+  padding: 30px;
+  background: white;
+}
+
+/* Minting Interface */
+.minting-interface {
+  max-width: 600px;
+}
+
+.minting-interface h3 {
+  color: #667eea;
+  margin-bottom: 30px;
+  font-size: 24px;
+}
+
+.create-vault,
+.vault-management {
+  background: #f8f9fa;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.create-vault h4,
+.vault-management h4 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.create-vault p,
+.vault-management p {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.create-vault button,
+.vault-management button,
+.borrow-section button {
+  width: 100%;
+  padding: 12px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+}
+
+.create-vault button:hover:not(:disabled),
+.vault-management button:hover:not(:disabled),
+.borrow-section button:hover:not(:disabled) {
+  background: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.create-vault button:disabled,
+.vault-management button:disabled,
+.borrow-section button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Vault Info */
+.vault-info {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid #667eea;
+}
+
+.vault-info p {
+  margin: 10px 0;
+  color: #333;
+  font-size: 14px;
+}
+
+.vault-info strong {
+  color: #667eea;
+}
+
+/* Borrow Section */
+.borrow-section {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.borrow-section h5 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+/* Info Box */
+.info-box {
+  background: #e8f0fe;
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+}
+
+.info-box h5 {
+  color: #667eea;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.info-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.info-box li {
+  color: #666;
+  margin: 8px 0;
+  padding-left: 20px;
+  position: relative;
+  font-size: 13px;
+}
+
+.info-box li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* Payments Tab */
+.payments-tab {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.payments-tab h3 {
+  color: #667eea;
+  margin-bottom: 15px;
+}
+
+.payments-tab p {
+  color: #999;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .account-info {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .account-info button {
+    width: 100%;
+  }
+
+  .balance-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .tab-navigation {
+    overflow-x: auto;
+  }
+
+  .minting-interface {
+    max-width: 100%;
+  }
+}
