@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OFD Protocol - Standalone Demo</title>
+    <meta charset="UTF-8">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        .content {
+            padding: 30px;
+        }
+        .card {
+            background: #f8f9fa;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .card h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        .input-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        button:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        .balance {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin: 10px 0;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .proposal {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 OFD Protocol</h1>
+            <p>Oracle Free Dollar - Standalone Demo</p>
+            <div id="connectionStatus" class="status info">
+                Checking backend connection...
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Balances Section -->
+            <div class="card">
+                <h3>💰 Account Balances</h3>
+                <button onclick="getBalances()">Refresh Balances</button>
+                <div id="balances" class="grid">
+                    <div>
+                        <label>HBAR Balance:</label>
+                        <div class="balance" id="hbarBalance">-</div>
+                    </div>
+                    <div>
+                        <label>OFD Balance:</label>
+                        <div class="balance" id="ofdBalance">-</div>
+                    </div>
+                    <div>
+                        <label>OFDPS Balance:</label>
+                        <div class="balance" id="ofdpsBalance">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vault Management -->
+            <div class="grid">
+                <div class="card">
+                    <h3>🏦 Create Vault</h3>
+                    <div class="input-group">
+                        <label>Collateral Amount (HBAR):</label>
+                        <input type="number" id="collateralAmount" value="100" min="1">
+                    </div>
+                    <button onclick="createVault()">Create Vault</button>
+                </div>
+
+                <div class="card">
+                    <h3>💸 Borrow OFD</h3>
+                    <div class="input-group">
+                        <label>OFD Amount to Borrow:</label>
+                        <input type="number" id="borrowAmount" value="50" min="1">
+                    </div>
+                    <button onclick="borrowOFD()">Borrow OFD</button>
+                </div>
+            </div>
+
+            <!-- Vault Info -->
+            <div class="card">
+                <h3>📊 Vault Information</h3>
+                <button onclick="getVaultInfo()">Refresh Vault Info</button>
+                <div id="vaultInfo"></div>
+            </div>
+
+            <!-- Governance -->
+            <div class="card">
+                <h3>🏛️ Governance</h3>
+                <button onclick="getProposals()">View Proposals</button>
+                <div id="proposals"></div>
+            </div>
+
+            <!-- Results -->
+            <div id="results"></div>
+        </div>
+    </div>
+
+    <script>
+        const accountId = "0.0.6651338";
+        const baseUrl = "http://localhost:3000";
+
+        // Test connection on load
+        checkConnection();
+
+        async function checkConnection() {
+            try {
+                const response = await fetch(`${baseUrl}/api/health`);
+                const data = await response.json();
+                document.getElementById('connectionStatus').className = 'status success';
+                document.getElementById('connectionStatus').innerHTML = 
+                    '✅ Connected to OFD Protocol Backend - Standalone Mode';
+                getBalances();
+            } catch (error) {
+                document.getElementById('connectionStatus').className = 'status error';
+                document.getElementById('connectionStatus').innerHTML = 
+                    '❌ Backend not running. Please start the server first.';
+            }
+        }
+
+        async function getBalances() {
+            try {
+                const response = await fetch(`${baseUrl}/api/tokens/balances/${accountId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('hbarBalance').textContent = data.balances.hbar;
+                    document.getElementById('ofdBalance').textContent = data.balances.ofd;
+                    document.getElementById('ofdpsBalance').textContent = data.balances.ofdps;
+                }
+            } catch (error) {
+                showResult('error', 'Failed to load balances');
+            }
+        }
+
+        async function createVault() {
+            const amount = document.getElementById('collateralAmount').value;
+            if (!amount || amount < 1) {
+                showResult('error', 'Please enter a valid collateral amount');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${baseUrl}/api/vault/create`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        accountId: accountId,
+                        collateralAmount: parseInt(amount)
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    showResult('success', data.message);
+                    getVaultInfo();
+                } else {
+                    showResult('error', data.error);
+                }
+            } catch (error) {
+                showResult('error', 'Failed to create vault: ' + error.message);
+            }
+        }
+
+        async function borrowOFD() {
+            const amount = document.getElementById('borrowAmount').value;
+            if (!amount || amount < 1) {
+                showResult('error', 'Please enter a valid borrow amount');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${baseUrl}/api/vault/borrow`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        accountId: accountId,
+                        amount: parseInt(amount)
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    showResult('success', data.message);
+                    getBalances();
+                    getVaultInfo();
+                } else {
+                    showResult('error', data.error);
+                }
+            } catch (error) {
+                showResult('error', 'Failed to borrow OFD: ' + error.message);
+            }
+        }
+
+        async function getVaultInfo() {
+            try {
+                const response = await fetch(`${baseUrl}/api/vault/info/${accountId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const vault = data.vault;
+                    document.getElementById('vaultInfo').innerHTML = `
+                        <div class="grid">
+                            <div><strong>Collateral:</strong> ${vault.collateral} HBAR</div>
+                            <div><strong>Debt:</strong> ${vault.debt} OFD</div>
+                            <div><strong>Collateral Ratio:</strong> ${vault.collateralRatio}</div>
+                            <div><strong>Available to Borrow:</strong> ${vault.availableToBorrow} OFD</div>
+                            <div><strong>Status:</strong> <span style="color: ${vault.liquidationPrice === 'SAFE' ? 'green' : 'red'}">${vault.liquidationPrice}</span></div>
+                        </div>
+                    `;
+                } else {
+                    document.getElementById('vaultInfo').innerHTML = `
+                        <div class="status info">No vault found. Create one first.</div>
+                    `;
+                }
+            } catch (error) {
+                showResult('error', 'Failed to load vault info');
+            }
+        }
+
+        async function getProposals() {
+            try {
+                const response = await fetch(`${baseUrl}/api/governance/proposals`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    let html = '<h4>Active Proposals:</h4>';
+                    data.proposals.forEach(proposal => {
+                        html += `
+                            <div class="proposal">
+                                <strong>${proposal.title}</strong><br>
+                                ${proposal.description}<br>
+                                <small>Status: ${proposal.status} | Votes: ${proposal.votesFor} For, ${proposal.votesAgainst} Against</small>
+                            </div>
+                        `;
+                    });
+                    document.getElementById('proposals').innerHTML = html;
+                }
+            } catch (error) {
+                showResult('error', 'Failed to load proposals');
+            }
+        }
+
+        function showResult(type, message) {
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.textContent = message;
+            document.getElementById('results').appendChild(div);
+            
+            setTimeout(() => {
+                div.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

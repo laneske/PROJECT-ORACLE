@@ -11,8 +11,12 @@ class HederaConfig {
         }
 
         try {
-            this.operatorId = AccountId.fromString(operatorIdStr || "0.0.6649618");
-            this.operatorKey = PrivateKey.fromString(operatorKeyStr || "");
+            // read new env keys if present (legacy keys supported)
+            const id = operatorIdStr || process.env.OPERATOR_ID || "0.0.6649618";
+            const key = operatorKeyStr || process.env.OPERATOR_KEY || "";
+
+            this.operatorId = AccountId.fromString(id);
+            this.operatorKey = PrivateKey.fromString(key);
         } catch (err) {
             console.error('Failed to parse Hedera credentials:', err.message);
             throw err;
@@ -21,7 +25,9 @@ class HederaConfig {
         this.client = Client.forTestnet();
         this.client.setOperator(this.operatorId, this.operatorKey);
 
-        console.log("✅ Hedera configured with ED25519 account:", this.operatorId.toString());
+        // Log generic operator info (key type may be ECDSA or ED25519)
+        console.log("✅ Hedera configured with operator account:", this.operatorId.toString());
+        console.log("🔐 Operator key fingerprint: (hidden for security)");
     }
 
     getClient() {
